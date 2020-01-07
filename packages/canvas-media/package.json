@@ -9,7 +9,7 @@
   "scripts": {
     "test": "jest --runInBand",
     "jest": "jest --runInBand",
-    "build:canvas": "babel --root-mode upward src -d es & JEST_WORKER_ID=true babel --root-mode upward src -d lib"
+    "build:canvas": "node init && babel --root-mode upward src -d es & JEST_WORKER_ID=true babel --root-mode upward src -d lib"
   },
   "repository": {
     "type": "git",
@@ -47,7 +47,6 @@
     "@instructure/ui-toggle-details": "6",
     "@sheerun/mutationobserver-shim": "^0.3.2",
     "@instructure/uid": "6",
-    "@sheerun/mutationobserver-shim": "^0.3.2",
     "axios": "^0.18.0",
     "prop-types": "^15",
     "react": "^16",

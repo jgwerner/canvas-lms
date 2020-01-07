@@ -12,7 +12,6 @@
 
 .bundle/
 .byebug_history
-.env
 /.yardoc/
 /.ruby-version
 /app/views/info/styleguide.html.erb
@@ -82,3 +81,4 @@ docker-compose.local.*
 .nyc_output
 coverage-jest
 coverage-karma
+config.bat
