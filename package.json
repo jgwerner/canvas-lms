@@ -64,7 +64,6 @@
     "@instructure/ui-toggle-details": "6",
     "@instructure/ui-tree-browser": "6",
     "@instructure/uid": "6",
-    "@instructure/ui-decorator": "the following are not direct dependencies of canvas-lms but we put them here to force yarn to put the 6.x one in the root of node_modules and not the 5.x one from canvas-rce-old or @instructure/ui-core",
     "@instructure/ui-decorator": "6",
     "@instructure/debounce": "6",
     "@instructure/ui-portal": "6",
@@ -283,13 +282,13 @@
     "test:karma:watch": "node --max-old-space-size=4096 ./node_modules/.bin/karma start",
     "test:karma:watch:headless": "yarn run test:karma:watch --browsers ChromeHeadlessNoSandbox",
     "test:packages": "if [ \"$COVERAGE\" ]; then yarn workspace-run-serial test:coverage; else yarn workspace-run-serial test; fi",
-    "build": "yarn run build:css && yarn run build:js",
-    "build:watch": "concurrently --raw \"yarn build:css:watch\" \"yarn build:js:watch\"",
-    "build:css": "brandable_css",
-    "build:css:watch": "brandable_css --watch",
-    "build:js": "yarn run webpack-development",
-    "build:js:watch": "yarn run webpack",
-    "build:packages": "yarn workspace-run-serial build:canvas",
+    "build": "node init && yarn run build:css && yarn run build:js",
+    "build:watch": "node init && concurrently --raw \"yarn build:css:watch\" \"yarn build:js:watch\"",
+    "build:css": "node init && brandable_css",
+    "build:css:watch": "node init && brandable_css --watch",
+    "build:js": "node init && yarn run webpack-development",
+    "build:js:watch": "node init && yarn run webpack",
+    "build:packages": "node init && yarn workspace-run-serial build:canvas",
     "lint:browser-code": "es-check es8 ./public/dist/**/*.js",
     "lint:staged": "lint-staged",
     "lint:js:coffeescripts": "eslint ./app/coffeescripts/**/*.js",
@@ -312,9 +311,7 @@
   },
   "resolutions": {
     "jquery": "https://github.com/ryankshaw/jquery.git#1.7.2-with-AMD-and-CommonJS",
-    "graphael": "this is just here so yarn.lock looks the same whether the analytics plugin is checked out or not",
     "graphael": "https://github.com/ryankshaw/graphael.git",
-    "node-sass": "if we let node-sass upgrade to recent versions, it causes: SIS-3125",
     "node-sass": "4.7.2"
   }
 }
